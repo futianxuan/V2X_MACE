@@ -77,7 +77,6 @@ heterogeneous fusion.
 | ECST | `EgoComplementarySparseTransmission` | Selects complementary features for sparse transmission |
 | Position embedding | `MetricPositionEmbedding` | Encodes metric agent positions by sensor/agent type |
 | DHFF | `DualStageHeterogeneousFeatureFusion` | Fuses infrastructure, ego, and neighboring-agent features |
-| Anchored residual | `BaselinePreservingResidualFusion` | Adds a bounded V2X-MACE correction to frozen SCOPE features |
 
 The main integration point is
 [`v2xvit/models/point_pillar_scope.py`](v2xvit/models/point_pillar_scope.py), and
