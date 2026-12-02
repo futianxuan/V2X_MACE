@@ -1,0 +1,42 @@
+_base_: mace_v2xset.yaml
+
+name: v2x_mace_v2xset_full_autodl
+
+root_dir: /root/autodl-tmp/OpenCOOD/v2xset/train/train
+validate_dir: /root/autodl-tmp/OpenCOOD/v2xset/validate/validate
+
+train_params:
+  batch_size: 1
+  epoches: 40
+  eval_freq: 1
+  save_freq: 1
+  max_cav: 5
+  frame: 2
+
+model:
+  args:
+    backbone_fix: false
+
+    camera:
+      enabled: true
+      strict: false
+
+    mace:
+      enabled: true
+      pffa_history: 2
+      dhff_order: infrastructure_first
+      localization_finetune: false
+      vehicle_first_finetune: false
+
+      scope_anchor:
+        enabled: false
+
+      ablation:
+        mem: true
+        pffa: true
+        pffa_scale: true
+        ecst: true
+        dhff: true
+        exclusive_supervision: true
+        local_global: true
+        neighbor_refinement: true

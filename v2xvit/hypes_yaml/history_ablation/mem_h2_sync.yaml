@@ -1,0 +1,49 @@
+_base_: ../mace_opv2v.yaml
+
+name: history_ablation_mem_h2_sync
+
+root_dir: /root/autodl-tmp/OpenCOOD/opv2v_data_dumping/train1/train
+validate_dir: /root/autodl-tmp/OpenCOOD/opv2v_data_dumping/test1/test
+
+train_params:
+  batch_size: 1
+  epoches: 10
+  eval_freq: 1
+  save_freq: 1
+  max_cav: 5
+  frame: 2
+
+fusion:
+  core_method: IntermediateFusionDataset
+  args:
+    cur_ego_pose_flag: true
+    include_collaborator_history: true
+
+wild_setting:
+  async: false
+  async_mode: sim
+  async_overhead: 0
+  backbone_delay: 10
+  data_size: 1.06
+  transmission_speed: 27
+  seed: 20
+  loc_err: false
+  xyz_std: 0.0
+  ryp_std: 0.0
+
+model:
+  args:
+    fusion_args:
+      frame: 2
+
+    mace:
+      enabled: true
+      pffa_history: 2
+      ablation:
+        mem: true
+        pffa: true
+        ecst: true
+        exclusive_supervision: true
+        neighbor_refinement: true
+        local_global: true
+        dhff: true

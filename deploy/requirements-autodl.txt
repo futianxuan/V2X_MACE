@@ -1,0 +1,14 @@
+# PyTorch/torchvision and spconv must match the CUDA version of the AutoDL
+# image, so they are intentionally installed/detected by install_autodl.sh.
+numpy<2
+cython<3
+ninja
+matplotlib
+opencv-python-headless
+open3d
+tensorboardX
+shapely
+einops
+PyYAML
+tqdm
+scipy

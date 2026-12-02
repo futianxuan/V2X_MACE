@@ -1,0 +1,10 @@
+_base_: point_pillar_scope.yaml
+name: v2x_mace_dair_v2x
+root_dir: /path/to/DAIR-V2X/train
+validate_dir: /path/to/DAIR-V2X/validation
+train_params:
+  batch_size: 5
+  epoches: 30
+
+optimizer:
+  lr: 0.0002

@@ -1,0 +1,13 @@
+_base_: point_pillar_scope.yaml
+name: v2x_mace_v2xset
+root_dir: /path/to/V2XSet/train
+validate_dir: /path/to/V2XSet/test
+train_params:
+  batch_size: 1
+  epoches: 40
+
+optimizer:
+  lr: 0.00005
+  args:
+    eps: 0.00000001
+    weight_decay: 0.0001

@@ -1,0 +1,10 @@
+matplotlib
+numpy
+open3d
+opencv-python
+cython
+tensorboardX
+shapely
+einops
+PyYAML
+# Install the CUDA-matched PyTorch build separately from pytorch.org.

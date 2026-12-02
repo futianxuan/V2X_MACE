@@ -1,0 +1,16 @@
+_base_: point_pillar_scope.yaml
+name: v2x_mace_opv2v
+root_dir: /root/autodl-tmp/OpenCOOD/opv2v_data_dumping/train1/train
+validate_dir: /root/autodl-tmp/OpenCOOD/opv2v_data_dumping/test1/test
+train_params:
+  batch_size: 1
+  epoches: 40
+
+# Paper LR is 2e-3 for four RTX 3090s.  This single-GPU, batch-1 profile uses
+# the linearly scaled 2e-4 rate; use --resume_lr 1e-4 when fine-tuning epoch 19
+# after the alignment correction.
+optimizer:
+  lr: 0.0002
+  args:
+    eps: 0.00000001
+    weight_decay: 0.0001
