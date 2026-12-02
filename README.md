@@ -79,7 +79,7 @@ heterogeneous fusion.
 | DHFF | `DualStageHeterogeneousFeatureFusion` | Fuses infrastructure, ego, and neighboring-agent features |
 
 The main integration point is
-[`v2xvit/models/point_pillar_scope.py`](v2xvit/models/point_pillar_scope.py), and
+[`v2xvit/models/point_pillar_scope.py`](v2xvit/models/point_pillar_mace.py), and
 the V2X-MACE building blocks are implemented in
 [`v2xvit/models/mace_modules.py`](v2xvit/models/mace_modules.py).
 
